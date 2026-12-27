@@ -9,6 +9,7 @@ class UserDao {
   Future<int> insertUser({
     required String name,
     required String email,
+    required String phone,
     String role = 'user',
   }) async {
     final db = await _databaseHelper.database;
@@ -16,6 +17,7 @@ class UserDao {
     final user = {
       'name': name,
       'email': email,
+      'phone': phone,
       'role': role,
       'created_at': DateTime.now().toIso8601String(),
     };

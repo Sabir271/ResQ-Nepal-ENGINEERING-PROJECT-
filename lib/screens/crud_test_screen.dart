@@ -29,9 +29,10 @@ class _CrudTestScreenState extends State<CrudTestScreen> {
 
       // 1. CREATE a test user.
       final userId = await _userDao.insertUser(
-        name: 'Test User',
-        email: 'test$timestamp@resqnepal.example',
-      );
+  name: 'Test User',
+  email: 'test$timestamp@resqnepal.example',
+  phone: '9800000000',
+);
 
       // 2. CREATE a disaster report.
       final reportId = await _reportDao.insertReport(
