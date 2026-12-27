@@ -25,15 +25,14 @@ class _CrudTestScreenState extends State<CrudTestScreen> {
     });
 
     try {
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      
 
       // 1. CREATE a test user.
       final userId = await _userDao.insertUser(
   name: 'Test User',
-  email: 'test$timestamp@resqnepal.example',
   phone: '9800000000',
+  password: 'TestPassword123',
 );
-
       // 2. CREATE a disaster report.
       final reportId = await _reportDao.insertReport(
         userId: userId,

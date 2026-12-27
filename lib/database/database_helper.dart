@@ -26,18 +26,28 @@ class DatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 2,
+      version: 3,
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
       onCreate: _createDatabase,
       onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < 2) {
-          await db.execute(
-            'ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT ""',
-          );
-        }
-      },
+  if (oldVersion < 2) {
+    await db.execute(
+      'ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT ""',
+    );
+  }
+
+  if (oldVersion < 3) {
+    await db.execute(
+      'ALTER TABLE users ADD COLUMN password_hash TEXT',
+    );
+
+    await db.execute(
+      'ALTER TABLE users ADD COLUMN password_salt TEXT',
+    );
+  }
+},
     );
   }
 
@@ -50,6 +60,8 @@ class DatabaseHelper {
         name TEXT NOT NULL,
         email TEXT NOT NULL UNIQUE,
         phone TEXT NOT NULL,
+        password_hash TEXT,
+        password_salt TEXT,
         role TEXT NOT NULL DEFAULT 'user',
         created_at TEXT NOT NULL
       )
